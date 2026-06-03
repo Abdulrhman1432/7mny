@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdulrahman Majlis</title>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS VARIABLES & PALETTE */
+        :root {
+            --bg-sand: #F5F5DC;
+            --accent-gold: #D4AF37;
+            --accent-teal: #008080;
+            --uae-red: #FF0000;
+            --uae-green: #00732F;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-active-bg: rgba(212, 239, 223, 0.6); /* Soft green for active timer */
+            --text-dark: #2C2C2C;
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-sand);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem;
+            opacity: 0;
+            animation: fadeIn 1.2s ease-out forwards;
+        }
+
+        /* FADE IN ANIMATION */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            color: var(--accent-teal);
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        header h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+
+        /* 3-COLUMN GRID (Responsive) */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            width: 100%;
+            flex-grow: 1;
+        }
+
+        @media (max-width: 968px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 1rem;
+            }
+        }
+
+        /* GLASS CARDS */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid var(--accent-gold);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+            min-height: 350px;
+        }
+
+        .card:hover {
+            border-color: var(--accent-teal);
+            box-shadow: 0 0 20px rgba(0, 128, 128, 0.4), 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            color: var(--accent-teal);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(0, 80, 80, 0.1);
+            padding-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* CARD 1: DAILY KARAM (Task List) */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .input-group input {
+            flex-grow: 1;
+            padding: 0.6rem 1rem;
+            border: 1px solid rgba(0, 80, 80, 0.2);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            background: rgba(255, 255, 255, 0.7);
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent-teal);
+        }
+
+        /* Tactile Button Styling */
+        .btn-add {
+            background-color: var(--accent-teal);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            box-shadow: 0 4px 0px #005a5a;
+        }
+
+        .btn-add:hover {
+            background-color: #009393;
+        }
+
+        .btn-add:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0px #005a5a;
+        }
+
+        .karam-list {
+            list-style: none;
+            overflow-y: auto;
+            max-height: 200px;
+        }
+
+        .karam-list li {
+            padding: 0.6rem 0.8rem;
+            background: rgba(255, 255, 255, 0.5);
+            margin-bottom: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+            border-left: 3px solid var(--accent-gold);
+            font-size: 0.95rem;
+            word-wrap: break-word;
+        }
+
+        .karam-list li.completed {
+            text-decoration: line-through;
+            opacity: 0.6;
+            background: rgba(0, 0, 0, 0.05);
+            border-left-color: #888;
+        }
+
+        /* CARD 2: REFLECTION CLOCK (Timer) */
+        .card.timer-running {
+            background: var(--glass-active-bg);
+        }
+
+        .timer-display {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--text-dark);
+            margin: 1rem 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-timer {
+            background: white;
+            border: 1px solid var(--accent-gold);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-timer:hover {
+            background: var(--accent-gold);
+            color: white;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: auto;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 100%;
+            background-color: var(--uae-green);
+            transition: width 1s linear, background-color 0.5s;
+        }
+
+        /* CARD 3: FOUNDERS WISDOM */
+        .quote-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex-grow: 1;
+            font-style: italic;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .quote-text {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .quote-author {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            font-style: normal;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .arabic-word {
+            font-style: italic;
+            color: var(--accent-teal);
+            font-size: 1.05rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Abdulrahman Majlis</h1>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- Card 1: Daily Karam -->
+        <section class="card">
+            <h2>Daily Karam</h2>
+            <div class="input-group">
+                <input type="text" id="karam-input" placeholder="Enter an act of kindness..." maxlength="60">
+                <button class="btn-add" id="karam-add-btn">Add</button>
+            </div>
+            <ul class="karam-list" id="karam-list"></ul>
+        </section>
+
+        <!-- Card 2: Reflection Clock -->
+        <section class="card" id="timer-card">
+            <h2>Reflection Clock</h2>
+            <div class="timer-display" id="timer-display">25:00</div>
+            <div class="timer-controls">
+                <button class="btn-timer" id="timer-start">Start</button>
+                <button class="btn-timer" id="timer-pause">Pause</button>
+                <button class="btn-timer" id="timer-reset">Reset</button>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </section>
+
+        <!-- Card 3: Founders Wisdom -->
+        <section class="card">
+            <h2>Founders Wisdom</h2>
+            <div class="quote-container">
+                <p class="quote-text" id="quote-text">"Loading wisdom..."</p>
+                <p class="quote-author" id="quote-author"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p class="arabic-word">Asalah (أصالة) — Authenticity & Heritage — Aa-sah-lah</p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // CARD 1: DAILY KARAM (LOCAL STORAGE COMPLIANT)
+        // ==========================================
+        const karamInput = document.getElementById('karam-input');
+        const karamAddBtn = document.getElementById('karam-add-btn');
+        const karamList = document.getElementById('karam-list');
+
+        let actsOfKaram = JSON.parse(localStorage.getItem('actsOfKaram')) || [];
+
+        function saveAndRenderKaram() {
+            localStorage.setItem('actsOfKaram', JSON.stringify(actsOfKaram));
+            karamList.innerHTML = '';
+            
+            actsOfKaram.forEach((act, index) => {
+                const li = document.createElement('li');
+                li.textContent = act.text;
+                if (act.completed) li.classList.add('completed');
+                
+                // Single click to cross out
+                li.addEventListener('click', () => {
+                    actsOfKaram[index].completed = !actsOfKaram[index].completed;
+                    saveAndRenderKaram();
+                });
+
+                // Double click to delete
+                li.addEventListener('dblclick', () => {
+                    actsOfKaram.splice(index, 1);
+                    saveAndRenderKaram();
+                });
+
+                karamList.appendChild(li);
+            });
+        }
+
+        function addKaram() {
+            const text = karamInput.value.trim();
+            if (text !== '') {
+                actsOfKaram.push({ text: text, completed: false });
+                karamInput.value = '';
+                saveAndRenderKaram();
+            }
+        }
+
+        karamAddBtn.addEventListener('click', addKaram);
+        karamInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addKaram();
+        });
+
+
+        // ==========================================
+        // CARD 2: REFLECTION CLOCK (TIMER)
+        // ==========================================
+        const timerCard = document.getElementById('timer-card');
+        const timerDisplay = document.getElementById('timer-display');
+        const progressBar = document.getElementById('progress-bar');
+        const btnStart = document.getElementById('timer-start');
+        const btnPause = document.getElementById('timer-pause');
+        const btnReset = document.getElementById('timer-reset');
+
+        const TOTAL_TIME = 25 * 60; // 25 Minutes in seconds
+        let timeLeft = TOTAL_TIME;
+        let timerId = null;
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Progress Bar sizing Calculation
+            const progressPercentage = (timeLeft / TOTAL_TIME) * 100;
+            progressBar.style.width = `${progressPercentage}%`;
+            
+            // Dynamic UAE flag color shift logic as timer empties
+            if (progressPercentage > 20) {
+                progressBar.style.backgroundColor = 'var(--uae-green)';
+            } else {
+                progressBar.style.backgroundColor = 'var(--uae-red)';
+            }
+        }
+
+        function startTimer() {
+            if (timerId !== null) return; // Prevent multiple intervals
+            
+            timerCard.classList.add('timer-running');
+            timerId = setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    updateTimerDisplay();
+                } else {
+                    clearInterval(timerId);
+                    timerId = null;
+                    timerCard.classList.remove('timer-running');
+                    alert("Reflection time completed!");
+                    resetTimer();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerId);
+            timerId = null;
+            timerCard.classList.remove('timer-running');
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timeLeft = TOTAL_TIME;
+            updateTimerDisplay();
+        }
+
+        btnStart.addEventListener('click', startTimer);
+        btnPause.addEventListener('click', pauseTimer);
+        btnReset.addEventListener('click', resetTimer);
+
+
+        // ==========================================
+        // CARD 3: FOUNDERS WISDOM (JSON DATA)
+        // ==========================================
+        const foundersQuotes = [
+            { "quote": "History is a continuous chain of events. The present is only an extension of the past.", "author": "Sheikh Zayed bin Sultan Al Nahyan" },
+            { "quote": "He who does not know his past cannot make the best of his present and future, for it is from the past that we learn.", "author": "Sheikh Zayed bin Sultan Al Nahyan" },
+            { "quote": "The future belongs to those who can imagine it, design it, and execute it. It isn't something you await, but rather create.", "author": "Sheikh Mohammed bin Rashid Al Maktoum" },
+            { "quote": "Arab civilization once led the world; it can do so again if we equip our youth with knowledge and vision.", "author": "Sheikh Mohammed bin Rashid Al Maktoum" },
+            { "quote": "A nation without a past is a nation without a present or a future.", "author": "Sheikh Zayed bin Sultan Al Nahyan" },
+            { "quote": "We are moving into an era where knowledge is the ultimate weapon of nations, and human capital is the true wealth.", "author": "Sheikh Mohammed bin Rashid Al Maktoum" },
+            { "quote": "Wealth is not money. Wealth lies in men. This is where true power lies, the power we value.", "author": "Sheikh Zayed bin Sultan Al Nahyan" },
+            { "quote": "To take risks and fail is not a failure. The real failure is to fear taking risks altogether.", "author": "Sheikh Mohammed bin Rashid Al Maktoum" },
+            { "quote": "Our heritage is our identity, the shield that protects us as we march confidently into modern global progress.", "author": "Sheikh Zayed bin Sultan Al Nahyan" },
+            { "quote": "The race for excellence has no finish line.", "author": "Sheikh Mohammed bin Rashid Al Maktoum" }
+        ];
+
+        function displayRandomQuote() {
+            const quoteTextEl = document.getElementById('quote-text');
+            const quoteAuthorEl = document.getElementById('quote-author');
+            const randomIndex = Math.floor(Math.random() * foundersQuotes.length);
+            const selected = foundersQuotes[randomIndex];
+            
+            quoteTextEl.textContent = `"${selected.quote}"`;
+            quoteAuthorEl.textContent = `— ${selected.author}`;
+        }
+
+
+        // ==========================================
+        // INITIALIZATION & BUG CHECKS
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            saveAndRenderKaram();
+            updateTimerDisplay(); // Ensures UI is set properly before timer runs
+            displayRandomQuote();
+        });
+    </script>
+</body>
+</html>
